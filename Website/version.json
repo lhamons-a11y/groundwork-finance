@@ -1,0 +1,17 @@
+{
+ "latest": "20261119-2.1.47",
+ "url": "https://groundworkfinance.app/download",
+ "notes": "Groundwork 2.1.47, an update to Groundwork 2.0, checks every figure with a second calculation and fixes what it found (pending charges, Year-end, net worth, debts, Before You Buy). It's the last update to install yourself: from now on Groundwork updates itself when it's closed.",
+ "patch": {
+  "to": "20261121-2.1.47.3",
+  "from": [
+   "20261119-2.1.47"
+  ],
+  "sha256": "1de675f2e913bf23178c16801801139c290aee2676e5ecda2bdffc7c67a0964c",
+  "size": 2113600,
+  "url": "https://groundworkfinance.app/static/patches/20261121-2.1.47.3.zip",
+  "notes": "On a Mac, quitting Groundwork while its local AI was on no longer ends with \"Groundwork quit unexpectedly\". Also, for anyone who hadn't updated yet: the security fixes from Groundwork's own nightly checks (an export never writes a cell a spreadsheet could run as a formula; a file that isn't a bank statement is refused plainly).",
+  "corrections": []
+ },
+ "sig": "noHQBYR39+eBlLGQMlRfT3Buv1AEfC131TzQYQsbWWZOTV+bqwyWFph+QDh+JTcbV/FyOKQ8u8Acvt1HgqR9CA=="
+}

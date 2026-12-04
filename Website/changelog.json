@@ -1,0 +1,281 @@
+[
+  {
+    "version": "20261121-2.1.47.3",
+    "date": "2026-11-21",
+    "label": "2.1.47.3",
+    "headline": "Groundwork 2.1.47.3: on a Mac, quitting Groundwork no longer ends with \"Groundwork quit unexpectedly\", installed for you automatically",
+    "added": [],
+    "improved": [
+      "The Mac download is 2.1.47.3: quitting it with Cmd+Q also installs an update it has downloaded, and closes any bank windows it opened"
+    ],
+    "fixed": [
+      "On a Mac, quitting Groundwork with Cmd+Q or Groundwork > Quit while its local AI was on showed \"Groundwork quit unexpectedly\". It happened only as Groundwork closed, and nothing was lost; it now closes cleanly"
+    ]
+  },
+  {
+    "version": "20261120-2.1.47.2",
+    "date": "2026-11-20",
+    "label": "2.1.47.2",
+    "urgent": true,
+    "headline": "Groundwork 2.1.47.2: security fixes found by Groundwork's own nightly checks, installed for you automatically",
+    "added": [],
+    "improved": [
+      "A file over 20 MB is refused before it's read, instead of holding the import for a minute"
+    ],
+    "fixed": [
+      "An export could hold a cell a spreadsheet would run as a formula (a merchant name such as =HYPERLINK(...)); such cells are now written as text, so opening an export is safe",
+      "A file that isn't a bank statement could stop the import with a technical error; it's now refused with a plain message"
+    ]
+  },
+  {
+    "version": "20261120-2.1.47.1",
+    "date": "2026-11-20",
+    "label": "2.1.47.1",
+    "headline": "Groundwork 2.1.47.1: the first update Groundwork installed by itself",
+    "added": [
+      "Check any account's balance yourself: \"This number looks wrong\" under each balance in Settings, Accounts, or the flag at the top, shows every line behind it and where each came from (typed by you or imported from your bank), a second independent calculation beside Groundwork's, the gap to the figure you expected, and the day it stopped matching your bank"
+    ],
+    "improved": [],
+    "fixed": [
+      "The change shown beside your net worth compared two saved monthly snapshots instead of today's figure, so it didn't add up to the net worth beside it"
+    ]
+  },
+  {
+    "version": "20261119-2.1.47",
+    "date": "2026-11-19",
+    "label": "2.1.47",
+    "headline": "Groundwork 2.1.47: every figure checked by a second calculation, and the last update you'll need to install yourself",
+    "added": [
+      "Groundwork now updates itself. Fixes download in the background and take effect the next time you open it - never while you're using it - and the first time you open it after one, it says what changed. Every update is checked against Groundwork's signature first. You can turn this off in Settings, Data",
+      "Needs attention asks about a deposit Groundwork can't place (money back, income, or from another of your accounts), and about a debt whose end date has passed with a balance still showing",
+      "Before You Buy says when its answer rests on an estimated bill, and when the income on your Budget page is more than 10% above what your bank shows for the last three months - and prices the purchase on the lower figure"
+    ],
+    "improved": [
+      "An independent second calculation now checks balances, spending and income, net worth, debt payoff, budgets and Before You Buy against written rules before every release, on test households built to catch every mistake found so far",
+      "One net worth everywhere: the Dashboard, the Net Worth page, the monthly snapshot and the assistant use the same sum. A card your bank owes you on lowers what you owe; a Cash account counts; a pension's estimated value is named, with net worth without it beside it",
+      "One rule for which debts count, on every page and in every answer: a loan past its end date still counts until you mark it paid off; a debt you marked paid off no longer counts anywhere; a minimum of $0 (deferment) stays $0",
+      "With an APR missing, the debt-free date says 'not before' - the earliest it can be - and which APR to add",
+      "What's left each month is the same on the Budget page and in Before You Buy, and leaves out your debt plan's extra, which already goes to your debts"
+    ],
+    "fixed": [
+      "Pending charges were counted in balances and spending before your bank posted them",
+      "The Year-end page counted interest, fees and cash taken out as spending, so its spending differed from the check-in's",
+      "HOA fees were read as interest and fees",
+      "A transfer written 'WEB XFER' was counted as spending",
+      "A new transaction could take the place of one you deleted and inherit its category and answers",
+      "Before You Buy showed more left each month than the Budget page, and counted a debt already at $0",
+      "Paid-off debts still counted in the check-in, Before You Buy, trips and the assistant",
+      "A loan's financing total was a few cents off its actual payments"
+    ]
+  },
+  {
+    "version": "20261113-2.1.46",
+    "date": "2026-11-13",
+    "label": "2.1.46",
+    "headline": "Groundwork 2.1.46: your figures corrected, in your history too, and new ways to file and share",
+    "added": [
+      "Interest & Dividends and Retirement Income categories. Social Security, pensions, annuities and withdrawals from an IRA count as income; interest on a loan or card never does",
+      "Paid back for a shared bill: mark a roommate's or partner's repayment against the bill it covers, and Groundwork offers their later ones the same way. It comes off that bill, never counts as income, and can be undone",
+      "Import rules can file deposits only or charges only, into income categories too, and can be applied to your past transactions after Groundwork shows how many would move",
+      "The Investments page lists every buy, sell, dividend and split, with Delete",
+      "A new version number: release . feature updates in this release . week of the year"
+    ],
+    "improved": [
+      "Once, when you update, Groundwork corrects figures earlier versions saved wrongly - monthly net worth snapshots, lines left in Other by the old rules, the history it learns from. Every change is listed with its old and new figure, a backup is made first, and Settings has Undo all. Anything you typed is never changed",
+      "Net worth counts card and loan accounts you've imported, and IRA and investment accounts with a bank balance - each once, and named on the page",
+      "The whole of your history loads, however long it is (it stopped at your newest 5,000 transactions)",
+      "Onboarding asks what kind each debt is (card, student loan, car loan, mortgage), reads your pay from its schedule, and the welcome's figures are worked out from complete months",
+      "Before You Buy, trips (GSA meals at 75% on the first and last day) and the bill checks give figures that agree with the Debt page"
+    ],
+    "fixed": [
+      "Card payments were counted as refunds, which made spending look about 30% lower in reports and the year-end packet",
+      "Your 401(k) and IRA were counted twice in monthly net worth snapshots and the retirement cards; a tracked IRA was left out of net worth",
+      "Importing a card's history could make its debt negative, double it, or undo a payoff; a balance of exactly $0.00 was ignored",
+      "A paid-off debt came back on reload; a debt that never pays off showed a date; a 30-year mortgage read as never paid off",
+      "Selling shares after a stock split used the shares from before the split; a split recorded in two accounts was applied twice",
+      "Paychecks, gig pay, client payments and Social Security that the importer didn't recognise were read as refunds",
+      "Schedule A counted gym memberships and pet bills as medical care",
+      "On a Mac, Continue to book in the Google Flights window opened nothing; it now opens the airline's site",
+      "Groundwork never presses a pay button on a bank or bill site, including ones worded \"Pay Now\", \"Confirm & Pay\" or with look-alike letters",
+      "Bank files in several layouts: debit and credit columns, a running balance column, files holding more than one account, and foreign characters"
+    ]
+  },
+  {
+    "version": "20261111-2.0.1",
+    "date": "2026-11-11",
+    "label": "2.0.1",
+    "headline": "Groundwork 2.0.1: Get my accounts works on a Mac",
+    "improved": [
+      "Groundwork can be told about an update for one kind of computer only, so a later fix for Macs, Windows or Linux reaches just the computers that need it"
+    ],
+    "fixed": [
+      "On a Mac, Get my accounts stopped at the bank's download: a save window opened that Groundwork couldn't answer. The statement now saves straight to your Downloads folder and is offered for import, as on Windows and Linux"
+    ]
+  },
+  {
+    "version": "20261107-2.0",
+    "date": "2026-11-07",
+    "label": "2.0",
+    "headline": "Groundwork 2.0: an assistant that answers from your records, a Health page, reports you ask for in your own words, and more privacy",
+    "added": [
+      "An assistant in the Ask box. Ask about your money in plain words, typed or spoken, and Groundwork answers from your own records. Every figure is written by Groundwork; the AI only chooses which sentences to show, so it can't make a number up. When your records hold too little, it says so",
+      "\"Did you mean...?\" When a name doesn't match, the assistant asks about the closest match instead of guessing, and keeps your answer. Settings lists every name it keeps, and you can remove any of them",
+      "Changes only on your Yes: ask the assistant to file transactions, make an import rule, add a budget line or mark a bill as recurring. It shows exactly what would change, and Undo puts it back. It can never move money, pay a bill, delete anything or change a setting",
+      "Ask why: when a number looks wrong, Groundwork checks your records, says what it found, and shows any fix before it happens. Explain this page says what each page works out, in plain words",
+      "Voice: tap the microphone and talk with Groundwork. It is recognised on your computer and never sent or kept, answers aloud in Groundwork's own voice, follows loose phrasing and corrections, and can be set to answer only the voices it knows. Read aloud reads any part of a page",
+      "A Health page: medical bills as the provider sent them, owed only when you say so; payments, insurance changes and payment arrangements kept with each bill; collections kept apart from Debt Payoff; your plan year and deductible as your insurer reports them; a health reserve aimed at your out-of-pocket maximum; HSA and FSA balances; health spending by month and by person; a visit report and a year in review for tax time",
+      "Build a report: stack sections (monthly totals, a trend, a list, a snapshot, a comparison or a what-if) for any period in your own words, in one of six styles. Ask for one in plain words, with the AI on or off. Save it and it's ready next month",
+      "Savings goals live inside the accounts you already have: each account shows its balance, what's set aside and what's available",
+      "Protected backups: a password and a 24-word recovery key. A protected backup can't be opened by anyone who finds the file",
+      "Your statements with one press, and bills read from the biller's own site, only when you ask; your passwords stay in your computer's own vault. Groundwork never presses a Pay button",
+      "Possible futures, your pay employer by employer, a monthly review and a Sunday check-in, gifts as a yearly cost, and trip prices from real fares"
+    ],
+    "improved": [
+      "Every request the app makes goes through one place in its code, which refuses any other address, and Groundwork's own tests fail if a request is made anywhere else",
+      "The AI log keeps every request to the AI, as sent and as it came back, on your computer. Health records are kept out of it, and out of exports unless you tick the box",
+      "Every report shows its full summary, charts and figures with the AI off; with it on, an explanation is added",
+      "Every page prints as a report. One type scale and a Text size setting make every page easier to read",
+      "Groundwork never suggests spending less on care, and never measures necessary care in months of your debt-free date"
+    ],
+    "fixed": [
+      "A report that can't be answered from your records says so, instead of showing a figure it can't stand behind",
+      "A month with no debt statement is left out of a debt trend and named, instead of being counted as nothing owed",
+      "Net worth and debt comparisons use the periods you asked for"
+    ]
+  },
+  {
+    "version": "20261008-d25",
+    "date": "2026-10-08",
+    "headline": "Groundwork 1.1.1: local AI built in, and corrected debt, net worth and investment figures",
+    "added": [
+      "Local AI now runs inside Groundwork itself. There is no separate Ollama program to install: the model comes with the installer, is checked before it loads, and never leaves your computer",
+      "A Mortgage debt type. Its payoff projections use the principal and interest part of the payment, not the whole payment with escrow",
+      "Flights in the trip planner: a button that opens Google Flights with your airports, dates and travelers filled in, and a box for the fare you choose, which is used in the trip total",
+      "Setup asks which state you live in and how often you are paid, and utility estimates use the latest month the EIA has published for your state"
+    ],
+    "improved": [
+      "No part of Groundwork sends your data to a cloud AI service any more. Cloud AI has been removed, and the Terms of Use (version 1.1) say so",
+      "Groundwork responds faster. It now runs on a web server built for the job, and pages that took about a quarter of a second now take a few milliseconds",
+      "Exports are saved where you choose, instead of always to your Downloads folder",
+      "On Windows 10 the installer suggests Windows 11, which still receives security updates, and then installs as normal"
+    ],
+    "fixed": [
+      "A blank APR, balance or minimum payment is kept as unknown instead of being treated as zero, and payoff projections say what they assumed",
+      "A debt's current APR and minimum payment show where they came from, and figures entered from a statement are no longer reverted",
+      "Each debt's payoff month comes from your payoff plan, and every payoff month says which scenario it belongs to",
+      "The Budget page's payoff forecast is now the same plan the Debt page shows",
+      "\"Minimums only\" means the same thing on every page, and an interest-savings line appears only when the figures show it",
+      "Net worth counts a mortgage once: the home's value as the asset and the mortgage once as the liability",
+      "Before You Buy no longer records a financed purchase as a $0 debt at 0%",
+      "A card added by mistake can now be deleted, so its history stops counting, and the Remove card dialog says what removing does",
+      "The credit utilization line describes your utilization instead of telling you what to do",
+      "Investments: a holding with no price is shown as unpriced, instead of being valued at what you paid or counted as all gain, and net worth uses the same valuation",
+      "Fund expense ratios are kept in the unit you typed them in, so fee costs are calculated correctly",
+      "Marking a debt paid off no longer writes a $0 net worth into your history",
+      "The trip planner no longer shows an estimate of how a trip delays your debt-free date. It understated the real effect, sometimes by more than four times",
+      "The trip planner's flight search no longer stops with an \"API key missing\" message",
+      "The 401(k) field on the Net Worth page shows its help icon instead of a line of code"
+    ]
+  },
+  {
+    "version": "20260826-d24",
+    "date": "2026-08-26",
+    "headline": "Groundwork 1.1 — one-click local AI, a check-in streak, and more accurate numbers",
+    "added": [
+      "Set up Local AI in one click from Settings. Groundwork now installs Ollama for you — not just the model — so private, on-device AI no longer needs a separate download and install first",
+      "Dashboard check-in streak — how many days running you've opened Groundwork, shown once you're two days in",
+      "Terms of Use. Groundwork now has a written license and liability disclaimer, shown once for you to accept. The main term is the one that always applied: Groundwork helps you plan, but you are responsible for checking figures against your bank"
+    ],
+    "improved": [
+      "The Historian now records app opens, budget reviews, and deliberate budget edits — all kept in your own local database, never sent anywhere — so future habit-aware features have real history to learn from instead of guessing"
+    ],
+    "fixed": [
+      "Card payments and transfers to savings are no longer counted as spending in your reports. Moving your own money between your own accounts was inflating the spending total, so a month you were comfortably under budget could be reported as over",
+      "The annual summary no longer counts transfers as income or ranks \"Transfer\" among your real spending categories, both of which were distorting the savings rate",
+      "Months with no deposits recorded no longer read as a shortfall. Groundwork now tells you which months are missing income and points you at your transactions, instead of subtracting a full month of spending from a blank month and reporting the difference as if you had overspent by that much",
+      "The \"Unbreakable\" trophy now tracks real progress. It showed \"0 of 6 months\" for everyone, permanently, and could never be earned",
+      "\"What's changed since last month\" now compares two finished months. It had been measuring a partial month against a full one, so categories you simply hadn't spent in yet appeared as decreases and pushed the real changes off the list"
+    ]
+  },
+  {
+    "version": "20260725-d21",
+    "date": "2026-07-25",
+    "headline": "Groundwork is now on macOS and Linux, plus a serious import fix",
+    "added": [
+      "Groundwork is now available for macOS (Apple Silicon and Intel) and Linux (x86_64) — no Python required for either, just download and run.",
+      "The Ledger's transaction rows now have a real button to attach a payment to a debt account, in both the collapsed row and the edit view — previously it only existed as a small icon that was easy to miss."
+    ],
+    "fixed": [
+      "Importing the same account once via CSV and again via QFX/OFX no longer creates duplicate transactions. Banks format the same transaction differently between file formats (a generic \"Withdrawal\" prefix in CSV, and QFX/OFX truncating long transaction descriptions) — the duplicate checker now recognizes these as the same transaction instead of silently doubling your spending totals.",
+      "A transaction added manually and then immediately edited or linked to a debt in the same session now behaves correctly — previously it could reference the wrong internal record until the page was reloaded.",
+      "Editing a debt's balance, APR, or payment on the Debt Payoff page now properly records that month's numbers, so the \"your minimum payment is dropping\" indicator can actually track your progress over time. It previously only recorded this from a secondary editing screen most people never use."
+    ]
+  },
+  {
+    "version": "20260724-v1",
+    "date": "2026-07-24",
+    "headline": "Groundwork 1.0 — debt reconciliation, adaptive learning",
+    "added": [
+      "Debt reconciliation: manual charge/payment entries directly on a debt card, with semantic Charged/Payment/Interest verbs and a running total",
+      "Recurring debt payments — save a payment pattern once, confirm/edit/skip a draft each month instead of re-entering it",
+      "Link a checking-account payment to a debt entry from either the debt ledger or the main Ledger — no double-entry, and unlinking keeps both records intact",
+      "Debt ledger activity now actually moves the account balance, so the avalanche/snowball payoff projection reflects what you've really paid",
+      "Distance Traveled report shows payment compliance (on-time vs. under/over plan) and a payoff confidence score, from your real payment history",
+      "Category suggestions when entering a debt charge, from your own merchant history",
+      "Budget variance learning — see which categories run volatile vs. stable, with a suggested buffer",
+      "Trip spending forecast — past trips to a region adjust a new trip's estimate",
+      "Recurring-transaction detection in the Ledger — spots subscription-shaped patterns (consistent merchant + amount) and offers to add them to your budget",
+      "AI narrative gate health panel in Settings — see what the validation gate has caught before it ever reached your screen"
+    ],
+    "improved": [
+      "Historian: a structured, queryable record of what happened vs. what was expected, underneath the debt reconciliation and adaptive-learning features above"
+    ]
+  },
+  {
+    "version": "20260712-d20",
+    "date": "2026-07-12",
+    "headline": "Bug fixes and more accurate numbers",
+    "fixed": [
+      "Paying a debt down to exactly $0.00 now saves. Before, a zero balance would snap back to the old amount — so a card you'd paid off wouldn't stay at zero.",
+      "The dashboard no longer shows a debt-free date when your budget doesn't cover your minimum payments. It now tells you plainly that the budget falls short, instead of showing a date that couldn't happen.",
+      "Retirement projections are corrected: required minimum distributions (RMD) for ages 70–71, plus a few Social Security timing and Roth/Traditional cases, now match the current IRS and SSA figures.",
+      "Trying to record a sale of more investment shares than you own is now caught and explained, instead of quietly saving a transaction that doesn't add up.",
+      "The Trip Planner's dining estimate now reads your spending history correctly.",
+      "A debt card's balance now updates reliably everywhere it's shown — the balance you enter is the balance you see."
+    ]
+  },
+  {
+    "version": "20260706-d19",
+    "date": "2026-07-06",
+    "headline": "Fixes intermittent 500 on data load",
+    "fixed": [
+      "Random 500 errors on transactions, net worth, and other endpoints — root cause was a SQLite connection pool that shared one connection across all threads. Some requests would collide and fail (bad parameter or other API misuse). Fixed by giving each request its own connection."
+    ]
+  },
+  {
+    "version": "20260706-d18",
+    "date": "2026-07-06",
+    "headline": "Beta re-invitation build",
+    "fixed": [
+      "Record-transaction Account dropdown now populates and buys/sells save correctly (was silently failing on every submit)",
+      "Net Worth trend chart appears again — it had been invisible after a redesign dropped its container",
+      "Refresh Prices now says honestly that this beta doesn't include price lookups instead of blaming your internet",
+      "Sub-category creation from Settings works on desktop (was a silent no-op)",
+      "Recurring bills now appear in the dashboard's Upcoming card",
+      "Categorization no longer creates ghost buckets — unknown names land in Other where the budget can find them"
+    ],
+    "added": [
+      "Downloads folder auto-import — bank exports downloaded from your browser land in Groundwork automatically",
+      "In-app update banner when a new version is available",
+      "Recurring-bill offer when you categorize a monthly merchant, alongside the import-rule offer",
+      "Full-text search inside the built-in help",
+      "Debt cards can link to an imported account for a bank-basis cross-check on balances"
+    ],
+    "improved": [
+      "Every silent error path in the app now writes to a log the ⚑ Report button attaches",
+      "Ledger stays snappy on large histories (row cap with 'show all', debounced search)",
+      "Database gained performance indexes; imports and re-imports are noticeably faster",
+      "The deploy pipeline gates every release through 23 automated checks — no more version-string drift or silent regressions"
+    ]
+  }
+]

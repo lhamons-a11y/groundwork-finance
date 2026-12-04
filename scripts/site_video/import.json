@@ -1,0 +1,145 @@
+{
+ "poster": 5,
+ "seed": false,
+ "site": "https://groundworkfinance.app/demo-bank/",
+ "about": "Bring in your bank's file, by hand, as most people start (gw 2.0/VIDEO_TOURS_2.md #2): the person's own web browser on the published demo bank, a download, and Groundwork's import review. Needs no bank window.",
+ "scenes": [
+  {
+   "card": {
+    "kicker": "Groundwork 2.0",
+    "head": "Bring in your bank's file.",
+    "sub": "Download from your bank as you always do, and Groundwork reads it on your computer. Shown on a made-up bank."
+   },
+   "say": "Every bank lets you download your activity. Here's how that file gets into Groundwork, on a made-up bank and a made-up household."
+  },
+  {
+   "in": "browser",
+   "winTitle": "groundworkfinance.app/demo-bank - your web browser",
+   "bankWait": "!!document.querySelector('#username')",
+   "focus": "document.querySelector('main .card')",
+   "maxZoom": 1.25,
+   "browserAfter": [
+    {
+     "type": [
+      "#username",
+      "morgan"
+     ]
+    },
+    {
+     "type": [
+      "#password",
+      "demo"
+     ]
+    },
+    {
+     "click": [
+      "button",
+      "Sign in"
+     ],
+     "after": 1800
+    }
+   ],
+   "say": "Sign in to your bank in your own web browser, the way you always do. Groundwork isn't involved yet."
+  },
+  {
+   "in": "browser",
+   "winTitle": "groundworkfinance.app/demo-bank - your web browser",
+   "bankWait": "!!document.querySelector('.code')",
+   "focus": "document.querySelector('main .card')",
+   "maxZoom": 1.2,
+   "browserAfter": [
+    {
+     "code": true
+    },
+    {
+     "click": [
+      "button",
+      "Verify"
+     ],
+     "after": 1800
+    }
+   ],
+   "say": "If your bank sends you a code, type it in."
+  },
+  {
+   "browser": [
+    {
+     "wait": "location.pathname.endsWith('/accounts')"
+    },
+    {
+     "click": [
+      "a",
+      "Everyday Checking"
+     ],
+     "after": 1200
+    },
+    {
+     "wait": "!!document.querySelector('a.btn')"
+    },
+    {
+     "click": [
+      "a.btn",
+      "Download activity"
+     ],
+     "after": 1200
+    },
+    {
+     "wait": "!!document.querySelector('#format')"
+    }
+   ],
+   "in": "browser",
+   "winTitle": "groundworkfinance.app/demo-bank - your web browser",
+   "focus": "document.querySelector('main .card')",
+   "maxZoom": 1.3,
+   "browserAfter": [
+    {
+     "click": [
+      "button",
+      "Download file"
+     ],
+     "after": 3000
+    }
+   ],
+   "say": "Find the download: pick the account, the dates and a file type. Groundwork reads CSV, OFX, QFX and QIF files, and PDF statements."
+  },
+  {
+   "view": "dashboard",
+   "do": "const __acc = (await API.get('/api/accounts')).find(a => /Everyday Checking/.test(a.name)); const __tx = await API.get('/api/transactions?account_id=' + __acc.id + '&from_date=2026-10-25&per_page=500'); for (const t of __tx) await API.delete('/api/transactions/' + t.id); showImportModal(); await new Promise(r => setTimeout(r, 600)); __set('importAccount', 'Everyday Checking');",
+   "wait": 1000,
+   "focus": "document.querySelector('#importModal .modal') || document.getElementById('importModal')",
+   "maxZoom": 1.3,
+   "say": "In Groundwork, press Import, and choose the account the file belongs to."
+  },
+  {
+   "upload": "#importFile",
+   "wait": 2500,
+   "focus": "document.querySelector('#importModal .modal') || document.getElementById('importModal')",
+   "maxZoom": 1.15,
+   "say": "Then pick the file you downloaded. Groundwork reads it right on your computer, recognises the bank's layout, and shows you every line before anything is saved."
+  },
+  {
+   "last": "const p = document.getElementById('importPreview'); if (p) p.scrollIntoView({block: 'center'});",
+   "wait": 800,
+   "focus": "document.getElementById('importPreview')",
+   "maxZoom": 1.4,
+   "say": "Check the lines and their categories. Nothing is saved until you press Import."
+  },
+  {
+   "do": "[...document.querySelectorAll('style')].filter(s => s.textContent.includes('toast-container')).forEach(s => s.remove()); document.getElementById('toastStack')?.replaceChildren(); await confirmImport();",
+   "appWait": "[...document.querySelectorAll('#toastStack .toast')].some(t => /held back/.test(t.innerText))",
+   "appWaitMs": 20000,
+   "wait": 900,
+   "focus": "document.getElementById('toastStack')",
+   "maxZoom": 1.6,
+   "say": "Only the new lines go in. Lines you already have are held back, so downloading the same months twice never counts anything twice. Nothing is dropped, either: you decide."
+  },
+  {
+   "card": {
+    "kicker": "Any bank · Read on your computer · Nothing sent anywhere",
+    "head": "Your bank's file, understood.",
+    "sub": "Free for Windows, macOS and Linux · groundworkfinance.app"
+   },
+   "say": "Your file is read on your own computer and never sent anywhere. And with Get my accounts, Groundwork can even fetch it for you. Groundwork 2.0 is free."
+  }
+ ]
+}

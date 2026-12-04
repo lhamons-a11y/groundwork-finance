@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:07.384
+A budget app is only as good as its numbers. So from this version on, every figure in Groundwork is checked twice.
+
+2
+00:00:08.884 --> 00:00:20.169
+A second engine, written separately and sharing none of Groundwork's code, works out the same figures from the raw bank lines: balances, spending, net worth, debt payoff, and what's left each month.
+
+3
+00:00:21.669 --> 00:00:31.568
+Before any version ships, the two have to agree on dozens of test households. And mistakes we've fixed before are put back on purpose, to prove the check still catches them.
+
+4
+00:00:32.818 --> 00:00:43.741
+When a fix changes one of your own figures, the first time you open the new version, Groundwork tells you which ones moved, and why. Only what applies to you. Nothing you typed is changed.
+
+5
+00:00:44.591 --> 00:00:55.663
+And fixes now reach you by themselves. Groundwork downloads them in the background, checks Groundwork's signature, and applies them the next time you open it. Never while you're using it.
+
+6
+00:00:56.763 --> 00:01:02.992
+This is the last update you'll need to download. From here on, Groundwork keeps itself up to date, and checked.

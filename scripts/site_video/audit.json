@@ -1,0 +1,28 @@
+{
+  "poster": 2,
+  "seed": false,
+  "about": "Checked twice: the independent audit engine (item 119) and quiet updates, for 2.1.47 (Rob 2026-11-20). The sample household is made to look upgraded so the notice is its real one: load the sample on a throwaway dev server, stop it, set app_settings bug_corrections_applied to '20261113-r3', start it again (GW_VIDEO_APP=http://127.0.0.1:8771).",
+  "scenes": [
+    {"card": {"kicker": "Groundwork 2.1.47", "head": "Every figure, checked twice.", "sub": "How Groundwork keeps your numbers right. On a made-up sample household."},
+     "say": "A budget app is only as good as its numbers. So from this version on, every figure in Groundwork is checked twice."},
+
+    {"card": {"kicker": "The audit engine", "head": "A second engine. None of the same code.", "sub": "Balances · spending and income · net worth · debt payoff and interest · budgets and Before You Buy"},
+     "say": "A second engine, written separately and sharing none of Groundwork's code, works out the same figures from the raw bank lines: balances, spending, net worth, debt payoff, and what's left each month."},
+
+    {"card": {"kicker": "Before every release", "head": "If they disagree, it doesn't ship.", "sub": "Known mistakes are put back on purpose, to prove the check still catches them."},
+     "say": "Before any version ships, the two have to agree on dozens of test households. And mistakes we've fixed before are put back on purpose, to prove the check still catches them."},
+
+    {"do": "closeConfirm(); const r = await API.get('/api/upgrade-corrections'); const s = r.data || r; confirmAction('What this update changes in your figures', _bugCorrectionsBody(s), () => {}, 'OK', false);",
+     "wait": 1500, "focus": "document.querySelector('#confirmDialog .modal')", "maxZoom": 1.5,
+     "after": "closeConfirm();",
+     "say": "When a fix changes one of your own figures, the first time you open the new version, Groundwork tells you which ones moved, and why. Only what applies to you. Nothing you typed is changed."},
+
+    {"view": "settings",
+     "do": "[...document.querySelectorAll('#view-settings button')].find(b => b.offsetParent && b.textContent.trim() === 'Data & Backup').click();",
+     "wait": 1500, "focus": "document.getElementById('settingsAutoUpdate').closest('div')", "maxZoom": 1.6,
+     "say": "And fixes now reach you by themselves. Groundwork downloads them in the background, checks Groundwork's signature, and applies them the next time you open it. Never while you're using it."},
+
+    {"card": {"kicker": "No more update downloads", "head": "Right, and kept right.", "sub": "Free for Windows, macOS and Linux · groundworkfinance.app"},
+     "say": "This is the last update you'll need to download. From here on, Groundwork keeps itself up to date, and checked."}
+  ]
+}

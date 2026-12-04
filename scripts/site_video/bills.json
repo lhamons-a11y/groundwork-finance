@@ -1,0 +1,57 @@
+{
+  "poster": 5,
+  "seed": false,
+  "about": "Bills read from the biller, on the demo biller (gw 2.0/VIDEO_TOURS_2.md #3). Needs the published demo biller and the bank window: on a Mac, Accessibility for the program running the maker (macbank.py).",
+  "scenes": [
+    {"card": {"kicker": "New in Groundwork 2.0", "head": "Your bills, read straight from the biller.", "sub": "The amount due and the due date, from the company's own website. Groundwork never presses Pay. Shown on a made-up power company."},
+     "say": "Groundwork 2.0 can read your bills for you, straight from the company's own website. Here it is on a made-up power company."},
+
+    {"view": "automation",
+     "do": "__tab('Bills'); const d = await API.get('/api/settings/bank-agent/bills'); const b = d.bills.find(x => /electric/i.test(x.name)); window.__bill = b.id; window.__key = 'bill:' + b.id; openAutomationRow(__key); await new Promise(r => setTimeout(r, 1500)); if (!document.querySelector('[data-auto-key=\"' + __key + '\"].open')) toggleAutoRow(__key);",
+     "wait": 1500,
+     "focus": "document.querySelector('[data-auto-key=\"' + __key + '\"]')", "maxZoom": 1.3,
+     "say": "On the Assistant page, the Bills tab lists the bills in your budget. The electric bill has its company's website: Demo Power and Light, a pretend biller on Groundwork's own site."},
+
+    {"do": "openBankLoginForm(__key, 'billLoginForm-' + __bill); document.getElementById('bankLoginUser').value = 'morgan'; document.getElementById('bankLoginPass').value = 'demo'; document.getElementById('bankLoginAck').checked = true;",
+     "focus": "document.querySelector('[data-auto-key=\"' + __key + '\"]')", "maxZoom": 1.3,
+     "after": "await saveBankLogin(__key); await new Promise(r => setTimeout(r, 1200)); if (!document.querySelector('[data-auto-key=\"' + __key + '\"].open')) toggleAutoRow(__key);",
+     "say": "Save the login once. It goes into your computer's own password vault, never to Groundwork's makers."},
+
+    {"do": "await startBankRecording(__key);",
+     "in": "bank", "winTitle": "Demo Power & Light - showing Groundwork how", "bankWait": "document.querySelector('#username')",
+     "focus": "document.querySelector('main .card')", "maxZoom": 1.25,
+     "bankAfter": [{"type": ["#username", "morgan"]}, {"type": ["#password", "demo"]}, {"click": ["button", "Sign in"], "after": 2000}],
+     "say": "Then show Groundwork once. It opens the biller in a window of its own, and you sign in as you always do."},
+
+    {"in": "bank", "winTitle": "Demo Power & Light - showing Groundwork how", "bankWait": "location.pathname.endsWith('/account')",
+     "bank": [{"wait": "location.pathname.endsWith('/account')"}],
+     "focus": "document.querySelector('main .card')", "maxZoom": 1.15,
+     "bankAfter": [{"click": ["button", "This is the amount due"], "after": 600}, {"click": ["*", "$"], "after": 900},
+                   {"click": ["button", "This is the due date"], "after": 600}, {"click": ["*", ", 20"], "after": 900}],
+     "say": "On your bill, press This is the amount due and click the amount, then This is the due date and click the date. Groundwork notes where they are on the page, never the figures."},
+
+    {"then": "await finishBankRecording(__key);",
+     "focus": "document.getElementById('bankLoginForm-bill-' + __bill)", "maxZoom": 1.5,
+     "after": "await saveBankRecipe(__key); await new Promise(r => setTimeout(r, 1200));",
+     "untilClosed": true,
+     "say": "These are the steps Groundwork will repeat. There's no Pay step: Groundwork never presses Pay. Paying is always yours."},
+
+    {"do": "await startFetchAll([__key]);",
+     "thenWait": "/Finished/.test(document.getElementById('gwFetchAllPanel')?.innerText || '')", "thenWaitMs": 120000,
+     "focus": "document.getElementById('gwFetchAllPanel')", "maxZoom": 1.5,
+     "say": "From now on, Read my bill is one press. Groundwork signs in from your vault, follows your steps, reads the two figures, and signs out."},
+
+    {"view": "budget",
+     "do": "__tab('Bills and charges'); await new Promise(r => setTimeout(r, 800)); await renderBudgetBills();", "wait": 1500,
+     "focus": "document.getElementById('budgetBillsCard')", "maxZoom": 1.4,
+     "after": "await confirmBillReading(__bill, true); await new Promise(r => setTimeout(r, 1200));",
+     "say": "On the Budget page, the bill waits for you: the amount due and the due date, where they came from, and when. Nothing is used until you say it's right."},
+
+    {"wait": 1200,
+     "focus": "document.getElementById('budgetBillsCard')", "maxZoom": 1.4,
+     "say": "Once you confirm, it sits beside the amount you planned, and you can use the bill's own figure for this month."},
+
+    {"card": {"kicker": "Reads the bill · Never pays it", "head": "What the company says, beside what you planned.", "sub": "Free for Windows, macOS and Linux · groundworkfinance.app"},
+     "say": "Your login stays in your own vault, the figures wait for your Yes, and Groundwork never presses Pay. Groundwork 2.0 is free."}
+  ]
+}

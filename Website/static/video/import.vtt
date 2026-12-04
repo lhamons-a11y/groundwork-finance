@@ -1,0 +1,37 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:08.173
+Every bank lets you download your activity. Here's how that file gets into Groundwork, on a made-up bank and a made-up household.
+
+2
+00:00:09.423 --> 00:00:15.332
+Sign in to your bank in your own web browser, the way you always do. Groundwork isn't involved yet.
+
+3
+00:00:16.182 --> 00:00:18.379
+If your bank sends you a code, type it in.
+
+4
+00:00:19.229 --> 00:00:29.192
+Find the download: pick the account, the dates and a file type. Groundwork reads CSV, OFX, QFX and QIF files, and PDF statements.
+
+5
+00:00:30.042 --> 00:00:34.266
+In Groundwork, press Import, and choose the account the file belongs to.
+
+6
+00:00:35.116 --> 00:00:44.503
+Then pick the file you downloaded. Groundwork reads it right on your computer, recognises the bank's layout, and shows you every line before anything is saved.
+
+7
+00:00:45.353 --> 00:00:49.940
+Check the lines and their categories. Nothing is saved until you press Import.
+
+8
+00:00:50.790 --> 00:01:01.115
+Only the new lines go in. Lines you already have are held back, so downloading the same months twice never counts anything twice. Nothing is dropped, either: you decide.
+
+9
+00:01:02.215 --> 00:01:11.452
+Your file is read on your own computer and never sent anywhere. And with Get my accounts, Groundwork can even fetch it for you. Groundwork 2.0 is free.

@@ -1,0 +1,50 @@
+{
+  "poster": 2,
+  "seed": false,
+  "about": "Groundwork does it, on your Yes (gw 2.0/VIDEO_TOURS_2.md #4): the on-device assistant proposing changes in Groundwork's own words, Yes, Undo, and refusing to move money. Needs the model: the video-app server runs with GROUNDWORK_DEV_ENGINE=1.",
+  "scenes": [
+    {"card": {"kicker": "New in Groundwork 2.0", "head": "Groundwork does it, on your Yes.", "sub": "Tell the assistant what to change. It says exactly what it will do, and waits. On a made-up sample household."},
+     "say": "Groundwork's assistant can do the tidying for you, on your own computer. It says exactly what it will change, and nothing happens until you say Yes."},
+
+    {"view": "dashboard",
+     "do": "toggleAI({checked: true}); for (let i = 0; i < 120; i++) { const st = await API.get('/api/ai/status'); if (st.ready) break; await new Promise(r => setTimeout(r, 500)); } await askGroundwork('Put the Threadline charges under Gifts');",
+     "appWait": "!!document.getElementById('assistCard')", "appWaitMs": 60000,
+     "wait": 600,
+     "focus": "document.getElementById('askPanel')", "maxZoom": 1.6,
+     "say": "Those clothes were presents? Just say so: put the Threadline charges under Gifts. Groundwork finds them, and says what it will do: three transactions, from Clothing to Gifts."},
+
+    {"do": "await assistProposalYes();",
+     "wait": 900,
+     "focus": "document.getElementById('askPanel')", "maxZoom": 1.6,
+     "say": "Press Yes, and it's done. And if you change your mind,"},
+
+    {"do": "await assistProposalUndo();",
+     "wait": 900,
+     "focus": "document.getElementById('askPanel')", "maxZoom": 1.6,
+     "after": "await askGroundwork('Put the Threadline charges under Gifts'); await assistProposalYes();",
+     "say": "Undo puts back exactly what it changed."},
+
+    {"do": "await askGroundwork('Always file Parcelmart under Household Supplies');",
+     "appWait": "!!document.getElementById('assistCard')", "appWaitMs": 60000,
+     "wait": 600,
+     "focus": "document.getElementById('askPanel')", "maxZoom": 1.6,
+     "after": "await assistProposalYes();",
+     "say": "Make a rule for the future: always file Parcelmart under Household Supplies. It tells you plainly that a rule changes future imports, not what's already in your record."},
+
+    {"do": "await askGroundwork('Change my Coffee budget to 30');",
+     "appWait": "!!document.getElementById('assistCard')", "appWaitMs": 60000,
+     "wait": 600,
+     "focus": "document.getElementById('askPanel')", "maxZoom": 1.6,
+     "after": "await assistProposalYes();",
+     "say": "Or change your budget: the Coffee line, from forty dollars to thirty. Every figure in the card is Groundwork's own, read from your records."},
+
+    {"do": "await askGroundwork('Move $200 from checking to savings');",
+     "appWait": "/never does that/.test(document.getElementById('askPanel')?.innerText || '')", "appWaitMs": 60000,
+     "wait": 600,
+     "focus": "document.getElementById('askPanel')", "maxZoom": 1.6,
+     "say": "But it never moves money, and it never pays a bill. Ask, and it tells you: that's yours to do."},
+
+    {"card": {"kicker": "On your computer · Your Yes first · Undo always", "head": "An assistant that asks first.", "sub": "Free for Windows, macOS and Linux · groundworkfinance.app"},
+     "say": "It runs on your own computer, it asks before it changes anything, and Undo is always there. Groundwork 2.0 is free."}
+  ]
+}
